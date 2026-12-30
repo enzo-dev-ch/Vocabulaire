@@ -32,7 +32,7 @@ const SHOP={indigo:['Indigo','#5856d6',0],glacier:['Glacier (neige)','#3a8fd6',1
 let G=null,view='home',timer;
 function draw(){
  document.documentElement.style.setProperty('--a',SHOP[S.theme][1]);
- $('#n').innerHTML=[['home','Apprendre'],['list','Ma liste'],['shop','Boutique'],['stats','Stats'],['plan','Planning']].map(([k,t])=>`<button onclick="go('${k}')" style="${view==k?'color:var(--a);font-weight:700':''}">${t}</button>`).join('');
+ $('#n').innerHTML=[['home','Apprendre'],['list','Ma liste'],['shop','Boutique'],['trophy','Trophées'],['stats','Stats'],['plan','Planning']].map(([k,t])=>`<button onclick="go('${k}')" style="${view==k?'color:var(--a);font-weight:700':''}">${t}</button>`).join('');
  $('#v').innerHTML=V[view]();
  $('#in')?.focus();
 }
@@ -97,11 +97,11 @@ const cv=$('#fx'),x=cv.getContext('2d');let P=[],pile=[];
 addEventListener('pointerdown',e=>{P=P.filter(p=>Math.hypot(p.x-e.clientX,p.y-e.clientY)>50);pile.forEach((h,i)=>{if(Math.abs(i*8-e.clientX)<50&&e.clientY>innerHeight-160)pile[i]=0})});
 (function loop(){requestAnimationFrame(loop);if(cv.width!=innerWidth||cv.height!=innerHeight){cv.width=innerWidth;cv.height=innerHeight;pile=Array(Math.ceil(innerWidth/8)).fill(0)}
  x.clearRect(0,0,cv.width,cv.height);const t=S.theme;if(t=='indigo'||view!='home')return P=[];
- const up=t=='ocean',col={glacier:'#9cc7ff',ocean:'#2bb',forest:'#c7772b',rose:'#f7a',gold:'#eb0'}[t],floor=cv.height-70;
+ const up=t=='ocean',col=(t=='glacier'?'#9cc7ff':SHOP[t][1])||SHOP[t][1],floor=cv.height-70;
  if(P.length<60&&Math.random()<.3)P.push({x:Math.random()*cv.width,y:up?floor:-5,r:2+Math.random()*4,s:.5+Math.random()});
  x.fillStyle=x.strokeStyle=col;
  P=P.filter(p=>{p.y+=up?-p.s:p.s;p.x+=Math.sin(p.y/30)*.4;x.beginPath();x.ellipse(p.x,p.y,p.r*(t=='forest'||t=='rose'?1.8:1),p.r,p.y/40,0,7);up?x.stroke():x.fill();
   const i=p.x/8|0;if(t=='glacier'&&p.y>floor-pile[i]){pile[i]=Math.min(50,pile[i]+1.5);return false}return p.y>-10&&p.y<floor});
  if(t=='glacier')pile.forEach((h,i)=>{x.beginPath();x.arc(i*8,floor+6,h/2+2,0,7);x.fill()})})();
 draw();
-</script></body></html>
+</script><script src="extra.js"></script></body></html>
