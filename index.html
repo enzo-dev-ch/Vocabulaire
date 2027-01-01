@@ -104,4 +104,4 @@ addEventListener('pointerdown',e=>{P=P.filter(p=>Math.hypot(p.x-e.clientX,p.y-e.
   const i=p.x/8|0;if(t=='glacier'&&p.y>floor-pile[i]){pile[i]=Math.min(50,pile[i]+1.5);return false}return p.y>-10&&p.y<floor});
  if(t=='glacier')pile.forEach((h,i)=>{x.beginPath();x.arc(i*8,floor+6,h/2+2,0,7);x.fill()})})();
 draw();
-</script><script src="extra.js"></script><script src="more.js"></script><script src="full.js"></script></body></html>
+</script><script src="extra.js"></script><script src="more.js"></script><script src="full.js"></script><script src="ui.js"></script></body></html>
